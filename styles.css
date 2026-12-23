@@ -3,28 +3,28 @@
 
 /* تعريف المتغيرات وثوابت التصميم */
 :root {
-    --primary-color: #0f172a;       /* كحلي غامق فاخر */
-    --primary-light: #1e293b;     /* كحلي متوسط */
-    --accent-color: #f59e0b;      /* ذهبي/أمبر نشط */
-    --accent-hover: #d97706;      /* ذهبي داكن عند التمرير */
-    --whatsapp-color: #25d366;    /* أخضر واتساب */
-    --whatsapp-hover: #20ba5a;
+    --primary-color: #0b3b3c;       /* زمردي داكن أنيق */
+    --primary-light: #134e4a;     /* زمردي متوسط */
+    --accent-color: #f97316;      /* برتقالي دافئ نشط */
+    --accent-hover: #ea580c;      /* برتقالي داكن عند التمرير */
+    --whatsapp-color: #16a34a;    /* أخضر واتساب */
+    --whatsapp-hover: #15803d;
     --call-color: #0284c7;        /* أزرق اتصال */
     --call-hover: #0369a1;
-    --bg-light: #f8fafc;          /* خلفية رمادية فاتحة جداً */
+    --bg-light: #f4f7f7;          /* خلفية فاتحة هادئة */
     --bg-white: #ffffff;          /* خلفية بيضاء */
     --text-dark: #0f172a;         /* نصوص داكنة */
-    --text-muted: #64748b;        /* نصوص رمادية خفيفة */
+    --text-muted: #475569;        /* نصوص رمادية متوازنة */
     --text-light: #f8fafc;        /* نصوص بيضاء/فاتحة */
     
     --font-family: 'Cairo', sans-serif;
     --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    --border-radius-sm: 8px;
-    --border-radius-md: 16px;
-    --border-radius-lg: 24px;
-    --shadow-soft: 0 10px 30px -10px rgba(15, 23, 42, 0.08);
-    --shadow-heavy: 0 20px 40px -15px rgba(15, 23, 42, 0.15);
-    --shadow-gold: 0 10px 25px -5px rgba(245, 158, 11, 0.3);
+    --border-radius-sm: 10px;
+    --border-radius-md: 18px;
+    --border-radius-lg: 26px;
+    --shadow-soft: 0 10px 30px -10px rgba(11, 59, 60, 0.08);
+    --shadow-heavy: 0 20px 40px -15px rgba(11, 59, 60, 0.16);
+    --shadow-gold: 0 10px 25px -5px rgba(249, 115, 22, 0.32);
 }
 
 /* التنسيق الأساسي وتهيئة الصفحة */
@@ -186,7 +186,7 @@ img {
     left: 0;
     width: 100%;
     z-index: 1000;
-    background-color: rgba(15, 23, 42, 0.8);
+    background-color: rgba(11, 59, 60, 0.88);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     border-bottom: 1px solid rgba(255, 255, 255, 0.05);
@@ -282,7 +282,7 @@ img {
     left: 0;
     width: 100%;
     height: 100%;
-    background-image: linear-gradient(135deg, rgba(15, 23, 42, 0.95) 30%, rgba(15, 23, 42, 0.7) 100%), url('assets/hero-bg.png');
+    background-image: linear-gradient(135deg, rgba(11, 59, 60, 0.94) 30%, rgba(19, 78, 74, 0.78) 100%), url('assets/hero-bg.png');
     background-size: cover;
     background-position: center;
     z-index: 1;
@@ -869,7 +869,7 @@ img {
    10. الفوتر (Footer)
 ------------------------------------------------------------- */
 .footer {
-    background-color: #090d16;
+    background-color: #062526;
     color: rgba(255, 255, 255, 0.7);
     padding: 70px 0 30px;
     border-top: 1px solid rgba(255, 255, 255, 0.05);

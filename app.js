@@ -15,9 +15,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // 5. تأثيرات ظهور العناصر عند التمرير (Scroll Reveal Animations)
     initScrollAnimations();
-
-    // 6. تتبع إحالة الاتصال الناجحة في إعلانات جوجل (Contact Conversion)
-    initConversionTracking();
 });
 
 // حقن البيانات من config.js في عناصر HTML
@@ -177,32 +174,5 @@ function initScrollAnimations() {
     const revealElements = document.querySelectorAll(".reveal-fade, .reveal-slide-up, .reveal-slide-right, .reveal-slide-left");
     revealElements.forEach(el => {
         observer.observe(el);
-    });
-}
-
-// تتبع إحالة الاتصال والواتساب بشكل منفصل في Google Ads
-function initConversionTracking() {
-    // تتبع نقرات الاتصال الهاتفي (Primary)
-    const callLinks = document.querySelectorAll('a[href^="tel:"], .config-call-href');
-    callLinks.forEach(link => {
-        link.addEventListener('click', () => {
-            if (typeof gtag === 'function') {
-                gtag('event', 'conversion', {
-                    'send_to': 'AW-18650895910/oLCrCIC609IdEKasuL1F'
-                });
-            }
-        });
-    });
-
-    // تتبع نقرات الواتساب (Secondary)
-    const whatsappLinks = document.querySelectorAll('a[href*="wa.me"], .config-whatsapp-href');
-    whatsappLinks.forEach(link => {
-        link.addEventListener('click', () => {
-            if (typeof gtag === 'function') {
-                gtag('event', 'conversion', {
-                    'send_to': 'AW-18650895910/CucTCLHT29IdEKasuL1F'
-                });
-            }
-        });
     });
 }
