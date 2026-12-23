@@ -180,14 +180,27 @@ function initScrollAnimations() {
     });
 }
 
-// تتبع إحالة الاتصال والواتساب في Google Ads
+// تتبع إحالة الاتصال والواتساب بشكل منفصل في Google Ads
 function initConversionTracking() {
-    const contactLinks = document.querySelectorAll('a[href^="tel:"], a[href*="wa.me"], .config-call-href, .config-whatsapp-href');
-    contactLinks.forEach(link => {
+    // تتبع نقرات الاتصال الهاتفي (Primary)
+    const callLinks = document.querySelectorAll('a[href^="tel:"], .config-call-href');
+    callLinks.forEach(link => {
         link.addEventListener('click', () => {
             if (typeof gtag === 'function') {
                 gtag('event', 'conversion', {
-                    'send_to': 'AW-18282018045/O5OUCJiQ4_gcEP3pxY1E'
+                    'send_to': 'AW-18650895910/oLCrCIC609IdEKasuL1F'
+                });
+            }
+        });
+    });
+
+    // تتبع نقرات الواتساب (Secondary)
+    const whatsappLinks = document.querySelectorAll('a[href*="wa.me"], .config-whatsapp-href');
+    whatsappLinks.forEach(link => {
+        link.addEventListener('click', () => {
+            if (typeof gtag === 'function') {
+                gtag('event', 'conversion', {
+                    'send_to': 'AW-18650895910/CucTCLHT29IdEKasuL1F'
                 });
             }
         });
