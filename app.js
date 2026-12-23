@@ -39,11 +39,6 @@ function initAppConfiguration() {
         el.textContent = CONFIG.workingHours;
     });
 
-    // حقن سعر البداية
-    document.querySelectorAll('[data-config="startingPrice"]').forEach(el => {
-        el.textContent = CONFIG.startingPrice;
-    });
-
     // حقن سنة الحقوق
     document.querySelectorAll('[data-config="copyrightYear"]').forEach(el => {
         el.textContent = CONFIG.copyrightYear;

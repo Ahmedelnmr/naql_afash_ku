@@ -20,9 +20,6 @@ const CONFIG = {
     // أوقات العمل
     workingHours: "نعمل على مدار 24 ساعة - طوال أيام الأسبوع",
     
-    // السعر الابتدائي للخدمات
-    startingPrice: "15 د.ك",
-    
     // سنة التأسيس أو الحقوق
     copyrightYear: new Date().getFullYear()
 };
