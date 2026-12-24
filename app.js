@@ -15,6 +15,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // 5. تأثيرات ظهور العناصر عند التمرير (Scroll Reveal Animations)
     initScrollAnimations();
+
+    // 6. تتبع تحويلات الاتصال الهاتفي والواتساب في Google Ads
+    initConversionTracking();
 });
 
 // حقن البيانات من config.js في عناصر HTML
@@ -170,4 +173,59 @@ function initScrollAnimations() {
     revealElements.forEach(el => {
         observer.observe(el);
     });
+}
+
+// تتبع تحويلات الاتصال الهاتفي والواتساب في Google Ads
+function initConversionTracking() {
+    // معرّفات التحويل في حساب Google Ads (AW-18453807963)
+    const CONVERSIONS = {
+        call: "AW-18453807963/jyhYCPGD59MdENuGu99E",      // اتصال من الموقع
+        whatsapp: "AW-18453807963/i0HmCPSD59MdENuGu99E"   // واتساب من الموقع
+    };
+
+    // منع تسجيل نفس النقرة مرتين لو المستخدم دوس بسرعة على نفس الزرار
+    const lastFired = new WeakMap();
+
+    function fireConversion(sendTo) {
+        if (typeof gtag !== "function") {
+            return;
+        }
+        gtag("event", "conversion", {
+            "send_to": sendTo,
+            "transport_type": "beacon",
+            "event_callback": function () {
+                // يتم استدعاؤها بعد إرسال الحدث؛ لا نحتاج تأخير فتح الرابط
+            }
+        });
+    }
+
+    // تفويض النقر على مستوى الصفحة، لأن روابط tel: و wa.me تتغير من config.js
+    document.addEventListener("click", function (event) {
+        const link = event.target && event.target.closest ? event.target.closest("a") : null;
+        if (!link) {
+            return;
+        }
+
+        const href = link.getAttribute("href") || "";
+        let sendTo = null;
+
+        if (href.indexOf("tel:") === 0) {
+            sendTo = CONVERSIONS.call;
+        } else if (href.indexOf("wa.me") !== -1 || href.indexOf("api.whatsapp.com") !== -1) {
+            sendTo = CONVERSIONS.whatsapp;
+        }
+
+        if (!sendTo) {
+            return;
+        }
+
+        const now = Date.now();
+        const previous = lastFired.get(link) || 0;
+        if (now - previous < 1500) {
+            return;
+        }
+        lastFired.set(link, now);
+
+        fireConversion(sendTo);
+    }, true);
 }
